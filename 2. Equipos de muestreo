@@ -21,25 +21,30 @@
           role="tablist">
           <li class="nav-item"><a class="nav-link active show"
               style="border-radius: 30px; font-weight: bold; padding: 12px 25px; transition: 0.3s;"
-              role="tab" href="#tab1" data-toggle="tab">Bomba</a></li>
+              role="tab" href="#tab1" data-toggle="tab"
+              data-bs-toggle="tab">Bomba</a></li>
           <li class="nav-item"><a class="nav-link"
               style="border-radius: 30px; font-weight: bold; padding: 12px 25px; transition: 0.3s;"
-              role="tab" href="#tab2" data-toggle="tab">Ciclón</a></li>
+              role="tab" href="#tab2" data-toggle="tab"
+              data-bs-toggle="tab">Ciclón</a></li>
           <li class="nav-item"><a class="nav-link"
               style="border-radius: 30px; font-weight: bold; padding: 12px 25px; transition: 0.3s;"
-              role="tab" href="#tab3" data-toggle="tab">Medios</a></li>
+              role="tab" href="#tab3" data-toggle="tab"
+              data-bs-toggle="tab">Medios</a></li>
           <li class="nav-item"><a class="nav-link"
               style="border-radius: 30px; font-weight: bold; padding: 12px 25px; transition: 0.3s;"
-              role="tab" href="#tab4" data-toggle="tab">Cassette</a></li>
+              role="tab" href="#tab4" data-toggle="tab"
+              data-bs-toggle="tab">Cassette</a></li>
           <li class="nav-item"><a class="nav-link"
               style="border-radius: 30px; font-weight: bold; padding: 12px 25px; transition: 0.3s;"
-              role="tab" href="#tab5" data-toggle="tab">Tren</a></li>
+              role="tab" href="#tab5" data-toggle="tab"
+              data-bs-toggle="tab">Tren</a></li>
         </ul>
         <!-- Contenido de Pestañas -->
         <div class="tab-content border-0 p-lg-4"
           style="background: rgba(255,255,255,0.9); border-radius: 12px; min-height: 400px;">
-          <!-- TAB 1: BOMBA (Igual) -->
-          <div id="tab1" class="tab-pane fade mt-3 active show" role="tabpanel">
+          <!-- TAB 1: BOMBA -->
+          <div id="tab1" class="tab-pane fade active show mt-3" role="tabpanel">
             <div
               style="border-left: 5px solid #1a5276; padding-left: 20px; margin-bottom: 25px;">
               <p style="font-size: 18px; color: #334155;" class="text-justify">
@@ -60,13 +65,13 @@
                     una zona de construcción o minería.</li>
                   <li
                     style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #e2e8f0;">
-                    <strong style="color: #1a5276;">2. Bomba de Bajo Flujo:
-                    </strong>Es un dispositivo de muestreo de precisión
+                    <strong style="color: #1a5276;">2. Bomba de Bajo
+                      Flujo:</strong> Es un dispositivo de muestreo de precisión
                     configurado para operar a caudales reducidos. Se utiliza
                     cuando el contaminante no es una partícula sólida, sino un
                     agente químico en estado gaseoso o vapor. Ejemplo: Se emplea
                     para medir la concentración de vapores de Benceno o Xileno
-                    en una estación de servicio de combustible</li>
+                    en una estación de servicio de combustible.</li>
                 </ul>
               </div>
               <div class="col-md-5 text-center">
@@ -82,7 +87,7 @@
               </div>
             </div>
           </div>
-          <!-- TAB 2: CICLÓN (Igual a tu versión mejorada) -->
+          <!-- TAB 2: CICLÓN -->
           <div id="tab2" class="tab-pane fade mt-3" role="tabpanel">
             <p style="font-size: 18px;" class="text-justify">Dispositivo para la
               separación centrífuga de partículas sólidas. Aprovecha la inercia
@@ -128,7 +133,7 @@
               </div>
             </div>
           </div>
-          <!-- TAB 3: MEDIOS (ACTUALIZADO CON MEJOR DESCRIPCIÓN) -->
+          <!-- TAB 3: MEDIOS -->
           <div id="tab3" class="tab-pane fade mt-3" role="tabpanel">
             <h5
               style="color: #1a5276; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; font-weight: 800;">
@@ -197,7 +202,7 @@
           </div>
           <!-- TAB 4: CASSETTE -->
           <div id="tab4" class="tab-pane fade mt-3" role="tabpanel">
-            <div class="row align-items-center"><!-- Texto a la Izquierda -->
+            <div class="row align-items-center">
               <div class="col-md-6">
                 <h5 style="color: #1a5276; font-weight: 800;">Estructura del
                   Cassette</h5>
@@ -215,7 +220,6 @@
                     fugas de aire que alteren el volumen muestreado.</li>
                 </ul>
               </div>
-              <!-- Imagen a la Derecha -->
               <div class="col-md-6 text-center"><img class="img-fluid"
                   style="max-height: 250px;"
                   src="https://www.skcltd.com/images/cassettes-filters/225-9022_exploded_500x500.png">
@@ -223,7 +227,6 @@
                   Vista explosionada de un cassette de 3 piezas.</p>
               </div>
             </div>
-            <!-- Nueva Etiqueta Azul de Descripción Adicional -->
             <div class="row mt-3">
               <div class="col-12">
                 <div
@@ -245,7 +248,7 @@
               </div>
             </div>
           </div>
-          <!-- TAB 5: TREN (Igual) -->
+          <!-- TAB 5: TREN -->
           <div id="tab5" class="tab-pane fade mt-3" role="tabpanel">
             <div
               style="background: #0c2340; color: white; padding: 25px; border-radius: 8px; margin-bottom: 30px;">
@@ -334,3 +337,40 @@
     </div>
   </div>
 </section>
+<!-- SCRIPT DE INTERACTIVIDAD PARA ASEGURAR QUE LAS PESTAÑAS CAMBIEN EN MOODLE -->
+<p>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      var links = document.querySelectorAll('.nav-pills .nav-link');
+      links.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+
+          // Quitar la clase active de todas las pestañas de navegación
+          links.forEach(function(l) {
+            l.classList.remove('active', 'show');
+          });
+
+          // Activar el botón presionado
+          this.classList.add('active', 'show');
+
+          // Ocultar todos los paneles de contenido
+          var targetId = this.getAttribute('href');
+          var tabPanes = document.querySelectorAll(
+            '.tab-content .tab-pane');
+          tabPanes.forEach(function(pane) {
+            pane.classList.remove('active', 'show');
+            pane.style.display = 'none';
+          });
+
+          // Mostrar el panel de la pestaña seleccionada
+          var activePane = document.querySelector(targetId);
+          if (activePane) {
+            activePane.classList.add('active', 'show');
+            activePane.style.display = 'block';
+          }
+        });
+      });
+    });
+  </script>
+</p>
