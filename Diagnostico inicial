@@ -1,0 +1,113 @@
+<!-- CONTENEDOR PRINCIPAL - LIBRO DE MOODLE -->
+<div class="container my-4"
+  style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2d3748; max-width: 950px; margin: 0 auto;">
+  <!-- ENCABEZADO PRINCIPAL LLAMATIVO Y ACADÉMICO -->
+  <div class="card shadow-lg border-0 rounded-lg overflow-hidden mb-4"
+    style="background: linear-gradient(135deg, #002d5a 0%, #1e3a8a 100%);">
+    <div class="card-body p-4 p-md-5 text-white position-relative">
+      <div class="d-flex align-items-center justify-content-between mb-2"><span
+          class="badge badge-warning text-dark font-weight-bold"
+          style="background-color: #ffc107; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px; border-radius: 4px;"> FORMULARIO
+          • DiagnósticO</span> <span class="d-none d-md-block"
+          style="font-size: 32px; opacity: 0.85;">📋</span></div>
+      <h2 class="font-weight-bold mb-2"
+        style="color: #ffffff; font-size: 26px; letter-spacing: -0.5px;">
+        Diagnóstico Inicial </h2>
+      <p class="mb-0 text-white-50"
+        style="font-size: 15px; max-width: 800px; line-height: 1.5;">
+        Identificación inicial de recursos indispensables para el desarrollo del
+        curso.</p>
+    </div>
+  </div>
+  <!-- BLOQUE INTRODUCTORIO Y PROPÓSITO -->
+  <div class="card border-0 shadow-sm rounded-lg mb-4"
+    style="background-color: #f8fafc; border-left: 5px solid #002d5a !important;">
+    <div class="card-body p-4">
+      <h4 class="font-weight-bold mb-2"
+        style="color: #002d5a; font-size: 18px; letter-spacing: -0.3px;">👋
+        ¡Bienvenid@s!</h4>
+      <p
+        style="text-align: justify; font-size: 14.5px; line-height: 1.6; color: #334155; margin-bottom: 0;">
+        Estimados/as estudiantes, antes de adentrarnos en los conceptos de la
+        asignatura, es fundamental conocer la siguiente información. Este
+        formulario es de <strong>carácter obligatorio</strong> para trazar la
+        ruta de aprendizaje del curso.</p>
+    </div>
+  </div>
+  <!-- CARACTERÍSTICAS DEL DIAGNÓSTICO (ICONOS Y DETALLES) -->
+  <div class="row mb-4">
+    <div class="col-md-4 mb-3 mb-md-0">
+      <div class="card border-0 shadow-sm h-100 text-center p-3"
+        style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+        <div class="mb-2" style="font-size: 28px;">⏱️</div>
+        <h6 class="font-weight-bold" style="color: #002d5a;">Tiempo Estimado
+        </h6>
+        <p class="mb-0 text-muted" style="font-size: 13px;">10 a 15 minutos
+          máximo.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3 mb-md-0">
+      <div class="card border-0 shadow-sm h-100 text-center p-3"
+        style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+        <div class="mb-2" style="font-size: 28px;">🎯</div>
+        <h6 class="font-weight-bold" style="color: #002d5a;">Propósito</h6>
+        <p class="mb-0 text-muted" style="font-size: 13px;">Valorar
+          disponibilidad de recursos.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100 text-center p-3"
+        style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+        <div class="mb-2" style="font-size: 28px;">📝</div>
+        <h6 class="font-weight-bold" style="color: #002d5a;">Modalidad</h6>
+        <p class="mb-0 text-muted" style="font-size: 13px;">Individual y en
+          línea (Microsoft Forms).</p>
+      </div>
+    </div>
+  </div>
+  <!-- CALL TO ACTION (BOTÓN DE ACCESO AL FORMULARIO) -->
+  <div class="card border-0 rounded-lg shadow-sm mb-4 text-center"
+    style="background: linear-gradient(135deg, #edf2f7 0%, #e2e8f0 100%); border: 1px solid #cbd5e1;">
+    <div class="card-body p-4 p-md-5">
+      <h5 class="font-weight-bold mb-3"
+        style="color: #002d5a; font-size: 18px;">🚀 ¿Listo/a para comenzar?</h5>
+      <p class="text-muted mb-4"
+        style="font-size: 14px; max-width: 650px; margin: 0 auto;">Haga clic en
+        el siguiente botón para abrir el formulario oficial en una nueva
+        ventana. Asegúrese de responder con total sinceridad.</p>
+      <a class="btn btn-primary btn-lg shadow font-weight-bold px-4 py-3"
+        style="background-color: #1e3a8a; border: none; font-size: 16px; border-radius: 6px; letter-spacing: 0.5px; transition: all 0.3s ease;"
+        href="https://forms.cloud.microsoft/r/rM04Zjq4Xa?origin=lprLink"
+        target="_blank" rel="noopener noreferrer"> 🔗 Ir al Diagnóstico
+        Inicial</a>
+    </div>
+  </div>
+  <!-- INSTRUCCIONES ADICIONALES -->
+  <div class="card border-0 rounded-lg shadow-sm mb-4"
+    style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+    <div class="card-body p-4">
+      <h6 class="font-weight-bold mb-3"
+        style="color: #002d5a; font-size: 15px;">💡 Indicaciones para el
+        diligenciamiento:</h6>
+      <ul
+        style="font-size: 13.5px; color: #475569; line-height: 1.7; padding-left: 20px; margin-bottom: 0;">
+        <li style="margin-bottom: 4px;">Ingrese con su cuenta institucional si
+          el sistema se lo solicita.</li>
+        <li style="margin-bottom: 4px;">Responda según sus conocimientos previos
+          actuales; no requiere consultar material externo ni buscar
+          bibliografía previo a contestar.</li>
+        <li>Al finalizar, asegúrese de hacer clic en el botón
+          <strong>"Enviar"</strong> para registrar sus respuestas correctamente.
+        </li>
+      </ul>
+    </div>
+  </div>
+  <!-- FOOTER ACADÉMICO -->
+  <div class="card-footer p-3 rounded-lg text-center"
+    style="background-color: #f1f5f9; border: 1px solid #e2e8f0;">
+    <div
+      class="d-flex align-items-center justify-content-between flex-wrap text-muted"
+      style="font-size: 12.5px;">📌 <strong>Actividad
+        Diagnóstica</strong> Periodo Académico Vigente</div>
+  </div>
+</div>
