@@ -1,0 +1,75 @@
+<div class="pcd-card-container"><!-- BANNER -->
+  <div class="pcd-header-banner"
+    style="background-image: url('https://www.uniajc.edu.co/wp-content/uploads/2026/05/Banner-Ficha-tecnica-ID-profe-1920px-X-47186-px-08.png');">
+     </div>
+  <!-- BODY -->
+  <div class="pcd-body"><!-- DOCENTE -->
+    <div class="pcd-teamcards-wrapper">{coursecontacts}</div>
+    <!-- TITULO PROFESIONAL -->
+    <div class="pcd-professor-title">Lic en Biologia y quimica, especialista en
+      higiene y seguridad industrial</div>
+    <!-- SOBRE MI -->
+    <div class="pcd-about-section">
+      <div class="pcd-about-header">
+        <h2 class="pcd-section-title"><strong>SOBRE</strong> <span
+            class="pcd-light-text">MÍ</span></h2>
+        <div class="pcd-badge-separator"> </div>
+        <span class="pcd-badge"> DATOS DEL PROFESOR </span>
+      </div>
+      <!-- DESCRIPCIÓN DEL PERFIL -->
+      <div class="pcd-description">{coursecontacts}</div>
+    </div>
+    <!-- GRID DE INFORMACIÓN -->
+    <div class="pcd-footer-grid"><!-- CONTACTO -->
+      <div class="pcd-contact-box">
+        <h3 class="pcd-box-title">Contacto y Horarios de Atención</h3>
+        <br>
+        <p></p>
+        <p></p>
+        <!-- ITEM RELOJ -->
+        <div class="pcd-info-item"><img class="pcd-custom-icon img-fluid"
+            src="https://www.uniajc.edu.co/wp-content/uploads/2026/06/Ficha-tecnica-ID-profe-19.png"
+            alt="Reloj">
+          <div class="pcd-info-text"><span
+              class="pcd-info-label">HORARIOS:</span><br><br>Lunes a Viernes
+            6:00 PM – 8:00 PM</div>
+        </div>
+        <!-- ITEM TELÉFONO / CELULAR CON ÍCONO DE TELÉFONO -->
+        <div class="pcd-info-item">
+          <div
+            class="pcd-custom-icon d-flex align-items-center justify-content-center"
+            style="width: 32px; height: 32px;"><svg width="22" height="22"
+              viewBox="0 0 24 24">
+              <path
+                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z">
+              </path>
+            </svg></div>
+          <div class="pcd-info-text"><span class="pcd-info-label">CELULAR:
+            </span><br>318 5572994</div>
+        </div>
+        <!-- ITEM CORREO -->
+        <div class="pcd-info-item"><img class="pcd-custom-icon img-fluid"
+            src="https://www.uniajc.edu.co/wp-content/uploads/2026/06/Ficha-tecnica-ID-profe-21.png"
+            alt="Correo">
+          <div class="pcd-info-text"><span
+              class="pcd-info-label">CORREO</span><br>
+            <div class="pcd-course-email">
+              jaimeahernandez@profesores.uniajc.edu.co</div>
+          </div>
+        </div>
+      </div>
+      <!-- FRASE -->
+      <div class="pcd-quote-box">
+        <div class="pcd-quote-header"><img class="pcd-custom-icon img-fluid"
+            src="https://www.uniajc.edu.co/wp-content/uploads/2026/06/Ficha-tecnica-ID-profe-20.png"
+            alt="Idea">
+          <h3 class="pcd-box-title">Frase Motivadora</h3>
+        </div>
+        <p class="pcd-quote-text">"La seguridad y la salud en el trabajo no son
+          un costo ni un requisito administrativo: son la ciencia, el arte y el
+          compromiso de anticipar el riesgo para preservar la vida en los
+          entornos laborales. 👀"</p>
+      </div>
+    </div>
+  </div>
+</div>
