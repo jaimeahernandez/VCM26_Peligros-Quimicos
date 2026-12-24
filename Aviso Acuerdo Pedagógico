@@ -1,0 +1,109 @@
+<p></p>
+<div class="container-fluid py-4"
+  style="background-color: #f4f7f9; border-radius: 15px; padding-left: 10px; padding-right: 10px;">
+  <div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+      <div class="card shadow-lg border-0"
+        style="border-radius: 20px; background-color: #ffffff;">
+        <div class="card-header border-0 py-4"
+          style="background: #0f172a; color: #ffffff; border-bottom: 5px solid #3b82f6;">
+          <div class="text-center"><span
+              style="background-color: rgba(59,130,246,0.2); border: 1px solid #60a5fa; color: #93c5fd; padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px;">
+              📢 Aviso Académico Importante </span>
+            <h2
+              style="font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px; font-size: 1.6rem; color: #ffffff;">
+              Encuentro Virtual Programado para 26 de agosto 2026</h2>
+            <div
+              style="width: 100px; height: 3px; background: #3b82f6; margin: 10px auto;">
+               </div>
+            <p class="mb-0" style="font-size: 1.05rem; font-weight: 300;">
+              Protocolo de Acceso a la Sesión Sincrónica | Microsoft Teams</p>
+          </div>
+        </div>
+        <div class="card-body p-4 p-md-5">
+          <div
+            style="background-color: #eff6ff; border-left: 5px solid #2563eb; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+            <p
+              style="color: #1e3a8a; font-size: 1.05rem; line-height: 1.7; margin-bottom: 0; text-align: justify;">
+              Estimados estudiantes, reciban un cordial saludo. Se les informa
+              que la sesión académica correspondiente al día 26 de agosto de
+              2026 se desarrollará en <strong>modalidad virtual
+                sincrónica</strong>. A continuación, se detallan las
+              instrucciones precisas para ingresar a la sala de conferencias:
+            </p>
+          </div>
+          <h4
+            style="color: #0f172a; font-weight: bold; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 1.15rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
+            <i class="fa fa-list-ol mr-2" style="color: #2563eb;"></i> Pasos
+            para Ingresar a la Conexión:</h4>
+          <div
+            style="margin-bottom: 20px; background: #ffffff; border: 1px solid #e2e8f0; padding: 18px; border-radius: 12px;">
+            <div
+              style="background: #2563eb; color: #ffffff; width: 36px; height: 36px; border-radius: 50%; font-weight: bold; margin-right: 15px; font-size: 1.1rem;">
+                 1</div>
+            <div>
+              <h5
+                style="margin: 0 0 5px 0; color: #0f172a; font-weight: bold; font-size: 1.05rem;">
+                Ubicación del Enlace</h5>
+              <p
+                style="margin: 0; color: #475569; font-size: 0.98rem; line-height: 1.6;">
+                Diríjase al menú principal del curso y seleccione la pestaña o
+                sección denominada <strong>"EXPLÓRAME"</strong>.</p>
+            </div>
+          </div>
+          <div
+            style="margin-bottom: 20px; background: #ffffff; border: 1px solid #e2e8f0; padding: 18px; border-radius: 12px;">
+            <div
+              style="background: #2563eb; color: #ffffff; width: 36px; height: 36px; border-radius: 50%; font-weight: bold; margin-right: 15px; font-size: 1.1rem;">
+                 2</div>
+            <div>
+              <h5
+                style="margin: 0 0 5px 0; color: #0f172a; font-weight: bold; font-size: 1.05rem;">
+                Selección de la Tarjeta</h5>
+              <p
+                style="margin: 0; color: #475569; font-size: 0.98rem; line-height: 1.6;">
+                Localice y haga clic sobre la tarjeta de acceso interactiva
+                identificada con el nombre: <br><strong
+                  style="color: #1e3a8a; background-color: #f1f5f9; padding: 2px 8px; border-radius: 4px; margin-top: 5px; border: 1px solid #cbd5e1;">
+                  "Consulta aquí tu programación de encuentros virtuales"
+                </strong></p>
+            </div>
+          </div>
+          <div
+            style="margin-bottom: 25px; background: #ffffff; border: 1px solid #e2e8f0; padding: 18px; border-radius: 12px;">
+            <div
+              style="background: #2563eb; color: #ffffff; width: 36px; height: 36px; border-radius: 50%; font-weight: bold; margin-right: 15px; font-size: 1.1rem;">
+                 3</div>
+            <div>
+              <h5
+                style="margin: 0 0 5px 0; color: #0f172a; font-weight: bold; font-size: 1.05rem;">
+                Conexión a la Sala</h5>
+              <p
+                style="margin: 0; color: #475569; font-size: 0.98rem; line-height: 1.6;">
+                Allí encontrará el enlace habilitado. Haga clic sobre el botón
+                correspondiente para unirse directamente a la reunión en
+                <strong>Microsoft Teams</strong>.</p>
+            </div>
+          </div>
+          <div
+            style="background-color: #fffbe3; border: 1px solid #fef08a; padding: 15px 20px; border-radius: 10px;">
+            <i class="fa fa-clock-o mr-3"
+              style="font-size: 1.5rem; color: #d97706;"></i>
+            <p
+              style="margin: 0; font-size: 0.92rem; color: #78350f; line-height: 1.5;">
+              <strong>Nota:</strong> Se solicita puntualidad en el ingreso para
+              dar inicio efectivo al desarrollo de los contenidos temáticos
+              programados.</p>
+          </div>
+        </div>
+        <div class="card-footer py-3 text-center"
+          style="background-color: #0f172a; color: rgba(255,255,255,0.75); border-top: 4px solid #3b82f6;">
+          <small
+            style="font-size: 0.88rem; letter-spacing: 0.5px; font-weight: 500;">
+            Administración en Seguridad y Salud en el Trabajo, ASST | Módulo
+            Académico Sincrónico </small></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p></p>
