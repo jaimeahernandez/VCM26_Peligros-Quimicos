@@ -310,9 +310,9 @@
               <li
                 style="margin-bottom: 10px; display: flex; align-items: flex-start;">
                 <i class="fa fa-check-circle"
-                  style="color: #2e7d32; margin-right: 10px; margin-top: 3px;"></i>
-                ¿Esa muestra sigue siendo <strong>"Personal"</strong> o se
-                convirtió en una muestra <strong>"Ambiental"</strong>?</li>
+                  style="color: #2e7d32; margin-right: 10px; margin-top: 3px;"></i> ¿Esa
+                muestra sigue siendo "Personal" o se convirtió en una muestra
+                "Ambiental"?</li>
               <li
                 style="margin-bottom: 10px; display: flex; align-items: flex-start;">
                 <i class="fa fa-check-circle"
@@ -332,9 +332,12 @@
             ubicación del captador define la diferencia entre un dato científico
             y un valor sin sentido legal.</p>
         </div>
+        <strong style="display: inline !important;"> </strong>
       </div>
+      <strong style="display: inline !important;"> </strong>
     </div>
     <hr
       style="border: 0; height: 1px; background-image: linear-gradient(to right, transparent, #ccc, transparent); margin-top: 30px;">
   </div>
+  <strong style="display: inline !important;"> </strong>
 </section>
