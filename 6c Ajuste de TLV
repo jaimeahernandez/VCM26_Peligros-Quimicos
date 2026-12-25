@@ -1,0 +1,234 @@
+<!-- CALCULADORA AJUSTE TLV DIARIO / SEMANAL - BRIEF & SCALA (UNIAJC / MOODLE) -->
+<div id="calc-tlva-unificado"
+  style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 960px; margin: 20px auto; border-radius: 15px; border: 1px solid #cbd5e1; background: #ffffff; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden;">
+  <div
+    style="background: #1a3a5a; color: white; padding: 20px; text-align: center; border-bottom: 4px solid #00a896;">
+    <h2 style="margin: 0; font-size: 18px; text-transform: uppercase;">⏱️ Calculadora de Ajuste de TLV — Diario o Semanal (Brief &amp; Scala)</h2>
+    <p id="subtitulo-formula-tlva" style="margin: 6px 0 0; font-size: 12px; opacity: 0.9;">
+      TLVA = [ 8 × (24 − Hd) × TLV TWA ] / (Hd × 16)
+    </p>
+  </div>
+
+  <div style="padding: 25px;">
+    <!-- Selector de Modo: Diario / Semanal -->
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 18px;">
+      <button type="button" id="btn-modo-diario" onclick="cambiarModoTLVA('diario')"
+        style="background: #0d9488; color: #ffffff; border: 2px solid #0d9488; border-radius: 8px; padding: 10px 18px; font-size: 13px; font-weight: 800; cursor: pointer;">
+        📅 Ajuste Diario (Hd)
+      </button>
+      <button type="button" id="btn-modo-semanal" onclick="cambiarModoTLVA('semanal')"
+        style="background: #f1f5f9; color: #1e293b; border: 2px solid #cbd5e1; border-radius: 8px; padding: 10px 18px; font-size: 13px; font-weight: 800; cursor: pointer;">
+        🗓️ Ajuste Semanal (Hs)
+      </button>
+    </div>
+
+    <!-- Nota técnica dinámica -->
+    <div id="nota-modo-tlva"
+      style="background: #f0fdfa; border-left: 5px solid #0d9488; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 13px; color: #134e4a; line-height: 1.5;">
+      <strong>📌 Modo Diario (Brief &amp; Scala):</strong> TLVA = [8 × (24 − Hd) × TLV TWA] / (Hd × 16). Si <strong>Hd ≤ 8</strong>, no aplica reducción (Factor = 1.000). Si <strong>Hd ≥ 24</strong>, el cálculo no es válido.
+    </div>
+
+    <!-- Entradas -->
+    <div
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 15px; margin-bottom: 22px; background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+      <div>
+        <label style="display: block; font-size: 11px; font-weight: 800; color: #475569; margin-bottom: 5px;">TLV TWA BASE</label>
+        <input id="tlv_twa_modo" type="text" placeholder="Ej: 3.0 o 20"
+          oninput="filtroPuntoModo(this); calcularTLVA_Modo()"
+          style="width: 100%; box-sizing: border-box; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-weight: bold;">
+      </div>
+      <div>
+        <label style="display: block; font-size: 11px; font-weight: 800; color: #475569; margin-bottom: 5px;">UNIDAD DEL TLV</label>
+        <select id="unidad_tlv_modo" onchange="calcularTLVA_Modo()"
+          style="width: 100%; box-sizing: border-box; padding: 11px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; font-weight: 700; background: #fff;">
+          <option value="mg/m³">mg/m³</option>
+          <option value="ppm">ppm</option>
+          <option value="mcg/m³">mcg/m³</option>
+        </select>
+      </div>
+      <div>
+        <label id="lbl-horas-modo" style="display: block; font-size: 11px; font-weight: 800; color: #475569; margin-bottom: 5px;">HORAS DIARIAS (Hd)</label>
+        <input id="horas_modo" type="text" placeholder="Ej: 10 o 12"
+          oninput="filtroPuntoModo(this); calcularTLVA_Modo()"
+          style="width: 100%; box-sizing: border-box; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-weight: bold;">
+      </div>
+    </div>
+
+    <!-- Panel de Resultados -->
+    <div id="panel-tlva-modo"
+      style="padding: 22px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; text-align: center;">
+      <div id="estado-tlva-modo" style="font-size: 14px; font-weight: 800; color: #475569; margin-bottom: 14px;">
+        ESPERANDO DATOS
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px;">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px;">
+          <small id="lbl-factor-modo" style="font-weight: 800; color: #64748b;">FACTOR DE AJUSTE (Fd)</small><br>
+          <span id="out-fd-modo" style="font-size: 22px; font-weight: 900; color: #1a3a5a;">0.000</span>
+        </div>
+        <div style="background: #ecfdf5; border: 1px solid #10b981; border-radius: 10px; padding: 14px;">
+          <small style="font-weight: 800; color: #065f46;">TLV AJUSTADO (TLVA)</small><br>
+          <span id="out-tlva-modo" style="font-size: 26px; font-weight: 900; color: #047857;">0.000</span>
+          <span id="out-unidad-modo" style="font-size: 13px; font-weight: 700; color: #065f46;">mg/m³</span>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px;">
+          <small style="font-weight: 800; color: #64748b;">VARIACIÓN (%)</small><br>
+          <span id="out-var-modo" style="font-size: 22px; font-weight: 900; color: #334155;">0.0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    let modoActual = 'diario';
+
+    window.filtroPuntoModo = function (input) {
+      input.value = input.value.replace(/,/g, '.');
+      input.value = input.value.replace(/[^0-9.]/g, '');
+      const partes = input.value.split('.');
+      if (partes.length > 2) {
+        input.value = partes[0] + '.' + partes.slice(1).join('');
+      }
+    };
+
+    window.cambiarModoTLVA = function (modo) {
+      modoActual = modo;
+
+      const btnDiario = document.getElementById('btn-modo-diario');
+      const btnSemanal = document.getElementById('btn-modo-semanal');
+      const subtitulo = document.getElementById('subtitulo-formula-tlva');
+      const nota = document.getElementById('nota-modo-tlva');
+      const lblHoras = document.getElementById('lbl-horas-modo');
+      const inpHoras = document.getElementById('horas_modo');
+      const lblFactor = document.getElementById('lbl-factor-modo');
+
+      if (modo === 'diario') {
+        btnDiario.style.background = '#0d9488';
+        btnDiario.style.color = '#ffffff';
+        btnDiario.style.borderColor = '#0d9488';
+
+        btnSemanal.style.background = '#f1f5f9';
+        btnSemanal.style.color = '#1e293b';
+        btnSemanal.style.borderColor = '#cbd5e1';
+
+        subtitulo.textContent = 'TLVA = [ 8 × (24 − Hd) × TLV TWA ] / (Hd × 16)';
+        nota.innerHTML = '<strong>📌 Modo Diario (Brief &amp; Scala):</strong> TLVA = [8 × (24 − Hd) × TLV TWA] / (Hd × 16). Si <strong>Hd ≤ 8</strong>, no aplica reducción (Factor = 1.000). Si <strong>Hd ≥ 24</strong>, el cálculo no es válido.';
+        lblHoras.textContent = 'HORAS DIARIAS (Hd)';
+        inpHoras.placeholder = 'Ej: 10 o 12';
+        lblFactor.textContent = 'FACTOR DE AJUSTE (Fd)';
+      } else {
+        btnSemanal.style.background = '#1a3a5a';
+        btnSemanal.style.color = '#ffffff';
+        btnSemanal.style.borderColor = '#1a3a5a';
+
+        btnDiario.style.background = '#f1f5f9';
+        btnDiario.style.color = '#1e293b';
+        btnDiario.style.borderColor = '#cbd5e1';
+
+        subtitulo.textContent = 'Fa = (40 / Hs) × ((168 − Hs) / 128) · TLVA = TLV TWA × Fa';
+        nota.innerHTML = '<strong>📌 Modo Semanal (Brief &amp; Scala):</strong> Fa = (40 / Hs) × ((168 − Hs) / 128). Si <strong>Hs ≤ 40</strong>, no aplica reducción (Factor = 1.000). Si <strong>Hs ≥ 168</strong>, el cálculo no es válido.';
+        lblHoras.textContent = 'HORAS SEMANALES (Hs)';
+        inpHoras.placeholder = 'Ej: 48 o 50';
+        lblFactor.textContent = 'FACTOR DE AJUSTE (Fa)';
+      }
+
+      window.calcularTLVA_Modo();
+    };
+
+    window.calcularTLVA_Modo = function () {
+      const tlvTwa = parseFloat(document.getElementById('tlv_twa_modo').value) || 0;
+      const horas = parseFloat(document.getElementById('horas_modo').value) || 0;
+      const unidad = document.getElementById('unidad_tlv_modo').value;
+
+      const outFd = document.getElementById('out-fd-modo');
+      const outTlva = document.getElementById('out-tlva-modo');
+      const outUnidad = document.getElementById('out-unidad-modo');
+      const outVar = document.getElementById('out-var-modo');
+      const estado = document.getElementById('estado-tlva-modo');
+      const panel = document.getElementById('panel-tlva-modo');
+
+      outUnidad.textContent = unidad;
+
+      if (tlvTwa <= 0 || horas <= 0) {
+        outFd.textContent = '0.000';
+        outTlva.textContent = '0.000';
+        outVar.textContent = '0.0%';
+        estado.textContent = modoActual === 'diario'
+          ? 'INGRESE TLV TWA BASE Y HORAS DIARIAS (Hd)'
+          : 'INGRESE TLV TWA BASE Y HORAS SEMANALES (Hs)';
+        estado.style.color = '#64748b';
+        panel.style.backgroundColor = '#f8fafc';
+        panel.style.borderColor = '#e2e8f0';
+        return;
+      }
+
+      if (modoActual === 'diario') {
+        if (horas >= 24) {
+          outFd.textContent = '-';
+          outTlva.textContent = '-';
+          outVar.textContent = '-';
+          estado.textContent = '⚠️ Hd debe ser menor a 24 horas/día';
+          estado.style.color = '#991b1b';
+          panel.style.backgroundColor = '#fee2e2';
+          panel.style.borderColor = '#ef4444';
+          return;
+        }
+
+        let fd = 1;
+        let tlva = tlvTwa;
+
+        if (horas > 8) {
+          tlva = (8 * (24 - horas) * tlvTwa) / (horas * 16);
+          fd = tlva / tlvTwa;
+          estado.textContent = `🟡 JORNADA DIARIA ATÍPICA (Hd = ${horas} h) — AJUSTE APLICADO`;
+          estado.style.color = '#854d0e';
+          panel.style.backgroundColor = '#fef9c3';
+          panel.style.borderColor = '#eab308';
+        } else {
+          estado.textContent = `🟢 JORNADA DIARIA ESTÁNDAR (Hd ≤ 8 h) — SIN AJUSTE`;
+          estado.style.color = '#166534';
+          panel.style.backgroundColor = '#dcfce7';
+          panel.style.borderColor = '#22c55e';
+        }
+
+        const variacionPct = ((tlva - tlvTwa) / tlvTwa) * 100;
+        outFd.textContent = fd.toFixed(3);
+        outTlva.textContent = tlva.toFixed(3);
+        outVar.textContent = `${variacionPct >= 0 ? '+' : ''}${variacionPct.toFixed(1)}%`;
+      } else {
+        if (horas >= 168) {
+          outFd.textContent = '-';
+          outTlva.textContent = '-';
+          outVar.textContent = '-';
+          estado.textContent = '⚠️ Hs debe ser menor a 168 horas/semana';
+          estado.style.color = '#991b1b';
+          panel.style.backgroundColor = '#fee2e2';
+          panel.style.borderColor = '#ef4444';
+          return;
+        }
+
+        let fa = 1;
+        if (horas > 40) {
+          fa = (40 / horas) * ((168 - horas) / 128);
+          estado.textContent = `🟡 JORNADA SEMANAL ATÍPICA (Hs = ${horas} h) — AJUSTE APLICADO`;
+          estado.style.color = '#854d0e';
+          panel.style.backgroundColor = '#fef9c3';
+          panel.style.borderColor = '#eab308';
+        } else {
+          estado.textContent = `🟢 JORNADA SEMANAL ESTÁNDAR (Hs ≤ 40 h) — SIN AJUSTE`;
+          estado.style.color = '#166534';
+          panel.style.backgroundColor = '#dcfce7';
+          panel.style.borderColor = '#22c55e';
+        }
+
+        const tlva = tlvTwa * fa;
+        const variacionPct = ((tlva - tlvTwa) / tlvTwa) * 100;
+        outFd.textContent = fa.toFixed(3);
+        outTlva.textContent = tlva.toFixed(3);
+        outVar.textContent = `${variacionPct >= 0 ? '+' : ''}${variacionPct.toFixed(1)}%`;
+      }
+    };
+  })();
+</script>
