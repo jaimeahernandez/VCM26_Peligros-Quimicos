@@ -1,0 +1,328 @@
+<!-- CALCULADORA NIOSH 7300 - UNIAJC (METALES · MUESTRAS DINÁMICAS + SEMÁFORO) -->
+<div id="calc-niosh-7300"
+  style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 980px; margin: 20px auto; border-radius: 15px; border: 1px solid #cbd5e1; background: #ffffff; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden;">
+  <div
+    style="background: #1a3a5a; color: white; padding: 20px; text-align: center; border-bottom: 4px solid #4CAF50;">
+    <h2 style="margin: 0; font-size: 18px; text-transform: uppercase;">⚛️ Calculadora de Metales NIOSH 7300</h2>
+    <p style="margin: 5px 0 0; font-size: 12px; opacity: 0.85;">Cálculo del Índice de Riesgo y Ajuste de Jornada Laboral (Brief &amp; Scala)</p>
+  </div>
+
+  <div style="padding: 25px;">
+    <!-- Nota Obligatoria: Por Metal y Equivalencia -->
+    <div
+      style="background: #eff6ff; border-left: 5px solid #1d4ed8; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 13px; color: #1e3a8a; line-height: 1.5;">
+      <strong>📌 Nota importante:</strong> Los cálculos se realizan <strong>por metal</strong> (corra o registre una evaluación independiente para cada analito/metal).
+      Fórmula de concentración: <strong>Conc = Peso (µg) / Volumen (L)</strong> (sin multiplicar por 1000). Equivalencia dimensional: <strong>1 µg/L (mcg/L) = 1 mg/m³</strong>.
+    </div>
+
+    <!-- Identificación del Metal + Bloque de Ajuste -->
+    <div
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 15px; margin-bottom: 20px; background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+      <div>
+        <label style="display: block; font-size: 11px; font-weight: 800; color: #475569; margin-bottom: 5px;">METAL / ANALITO</label>
+        <input id="metal_nombre" type="text" placeholder="Ej: Pb, Cr, Ni, Mn"
+          oninput="ejecutarCalculos()"
+          style="width: 100%; box-sizing: border-box; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-weight: bold;">
+      </div>
+      <div>
+        <label style="display: block; font-size: 11px; font-weight: 800; color: #475569; margin-bottom: 5px;">TLV BASE (mg/m³)</label>
+        <input id="tlv_base" type="text" placeholder="Ej: 0.05"
+          oninput="filtroPunto(this); ejecutarCalculos()"
+          style="width: 100%; box-sizing: border-box; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-weight: bold;">
+      </div>
+      <div>
+        <label style="display: block; font-size: 11px; font-weight: 800; color: #475569; margin-bottom: 5px;">HORAS/SEMANA</label>
+        <input id="hrs_semana" type="text" placeholder="40"
+          oninput="filtroPunto(this); ejecutarCalculos()"
+          style="width: 100%; box-sizing: border-box; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-weight: bold;">
+      </div>
+      <div
+        style="text-align: center; background: #ecfdf5; border: 1px solid #10b981; border-radius: 8px; padding: 10px;">
+        <label style="display: block; font-size: 10px; font-weight: 800; color: #065f46;">TLV AJUSTADO</label>
+        <div id="res-tlvaj" style="font-size: 24px; font-weight: 900; color: #047857;">0.000</div>
+        <small id="label-ajuste" style="font-size: 9px; color: #065f46; font-weight: bold;">ESPERANDO DATOS</small>
+      </div>
+    </div>
+
+    <!-- Controles de Muestras -->
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <button type="button" onclick="agregarMuestra7300()"
+          style="background: #1a3a5a; color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer;">
+          + Agregar muestra
+        </button>
+        <button type="button" onclick="quitarUltimaMuestra7300()"
+          style="background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer;">
+          − Quitar última
+        </button>
+        <label style="font-size: 12px; font-weight: 700; color: #475569; margin-left: 4px;">
+          Cantidad:
+          <input id="cant_muestras_7300" type="number" min="1" max="50" value="3"
+            onchange="establecerCantidadMuestras7300(this.value)"
+            style="width: 64px; padding: 7px; border: 1px solid #cbd5e1; border-radius: 6px; font-weight: 700; text-align: center;">
+        </label>
+      </div>
+      <div style="font-size: 12px; font-weight: 700; color: #334155;">
+        Muestras activas: <span id="total-muestras-7300">0</span>
+      </div>
+    </div>
+
+    <!-- Tabla de Muestras -->
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background: #f1f5f9; font-size: 11px; text-transform: uppercase;">
+            <th style="padding: 10px; border: 1px solid #e2e8f0;">#</th>
+            <th style="padding: 10px; border: 1px solid #e2e8f0;">Peso (µg / mcg)</th>
+            <th style="padding: 10px; border: 1px solid #e2e8f0;">Flujo (L/min)</th>
+            <th style="padding: 10px; border: 1px solid #e2e8f0;">Tiempo (min)</th>
+            <th style="padding: 10px; border: 1px solid #e2e8f0; background: #f8fafc;">Vol (L)</th>
+            <th style="padding: 10px; border: 1px solid #e2e8f0; background: #f0fdf4;">Conc (µg/L ≡ mg/m³)</th>
+            <th style="padding: 10px; border: 1px solid #e2e8f0;">Acción</th>
+          </tr>
+        </thead>
+        <tbody id="filas-muestras-7300"></tbody>
+      </table>
+    </div>
+
+    <!-- Resultados y Semáforo -->
+    <div id="panel-semaforo-7300"
+      style="margin-top: 25px; padding: 20px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; text-align: center;">
+      <h3 id="texto-estatus-7300" style="margin: 0 0 6px 0; font-size: 18px; font-weight: 900; color: #64748b;">VALORACIÓN</h3>
+      <p id="detalle-riesgo-7300" style="margin: 0 0 15px 0; font-size: 13px; color: #475569;">
+        Criterios: Bajo (&lt; 0.50) · Medio (0.50 – 0.99) · Alto (≥ 1.00) · 1 mcg/L = 1 mg/m³
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+        <div>
+          <small style="font-weight: bold; color: #64748b;">FACTOR Fa</small><br>
+          <span id="out-factor-7300" style="font-size: 18px; font-weight: 800;">0.000</span>
+        </div>
+        <div>
+          <small style="font-weight: bold; color: #64748b;">CONC. Cp (mg/m³)</small><br>
+          <span id="res-cp-7300" style="font-size: 18px; font-weight: 800;">0.000</span>
+        </div>
+        <div>
+          <small style="font-weight: bold; color: #64748b;">ÍNDICE IR</small><br>
+          <span id="res-ir-7300" style="font-size: 22px; font-weight: 900;">0.00</span>
+        </div>
+        <div>
+          <small style="font-weight: bold; color: #64748b;">NIVEL DE RIESGO</small><br>
+          <span id="res-nivel-7300" style="font-size: 18px; font-weight: 900;">-</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    let uidMuestra7300 = 0;
+
+    function filtroPunto(input) {
+      input.value = input.value.replace(/,/g, '.');
+      input.value = input.value.replace(/[^0-9.]/g, '');
+      const partes = input.value.split('.');
+      if (partes.length > 2) {
+        input.value = partes[0] + '.' + partes.slice(1).join('');
+      }
+    }
+    window.filtroPunto = filtroPunto;
+
+    function reenumerarFilas() {
+      const filas = document.querySelectorAll('#filas-muestras-7300 tr');
+      filas.forEach((tr, idx) => {
+        const celdaNum = tr.querySelector('.num-muestra');
+        if (celdaNum) celdaNum.textContent = idx + 1;
+      });
+      document.getElementById('total-muestras-7300').textContent = filas.length;
+      const inputCant = document.getElementById('cant_muestras_7300');
+      if (inputCant) inputCant.value = filas.length;
+    }
+
+    window.agregarMuestra7300 = function () {
+      uidMuestra7300 += 1;
+      const tbody = document.getElementById('filas-muestras-7300');
+      const tr = document.createElement('tr');
+      tr.dataset.uid = uidMuestra7300;
+      tr.innerHTML = `
+        <td class="num-muestra" style="padding: 6px; border: 1px solid #e2e8f0; text-align: center; font-weight: bold;"></td>
+        <td style="padding: 5px; border: 1px solid #e2e8f0;">
+          <input type="text" class="inp-p" oninput="filtroPunto(this); ejecutarCalculos()"
+            style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center;">
+        </td>
+        <td style="padding: 5px; border: 1px solid #e2e8f0;">
+          <input type="text" class="inp-f" oninput="filtroPunto(this); ejecutarCalculos()"
+            style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center;">
+        </td>
+        <td style="padding: 5px; border: 1px solid #e2e8f0;">
+          <input type="text" class="inp-t" oninput="filtroPunto(this); ejecutarCalculos()"
+            style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center;">
+        </td>
+        <td class="out-v" style="text-align: center; font-weight: bold; background: #f8fafc; border: 1px solid #e2e8f0;">-</td>
+        <td class="out-c" style="text-align: center; font-weight: 900; background: #f0fdf4; color: #166534; border: 1px solid #e2e8f0;">-</td>
+        <td style="text-align: center; border: 1px solid #e2e8f0;">
+          <button type="button" onclick="eliminarFila7300(this)" title="Eliminar muestra"
+            style="background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 6px; padding: 5px 9px; font-weight: 700; cursor: pointer;">
+            ✕
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      reenumerarFilas();
+      ejecutarCalculos();
+    };
+
+    window.eliminarFila7300 = function (btn) {
+      const tbody = document.getElementById('filas-muestras-7300');
+      if (tbody.rows.length <= 1) return;
+      btn.closest('tr').remove();
+      reenumerarFilas();
+      ejecutarCalculos();
+    };
+
+    window.quitarUltimaMuestra7300 = function () {
+      const tbody = document.getElementById('filas-muestras-7300');
+      if (tbody.rows.length <= 1) return;
+      tbody.removeChild(tbody.lastElementChild);
+      reenumerarFilas();
+      ejecutarCalculos();
+    };
+
+    window.establecerCantidadMuestras7300 = function (valor) {
+      let objetivo = parseInt(valor, 10);
+      if (isNaN(objetivo) || objetivo < 1) objetivo = 1;
+      if (objetivo > 50) objetivo = 50;
+
+      const tbody = document.getElementById('filas-muestras-7300');
+      while (tbody.rows.length < objetivo) {
+        window.agregarMuestra7300();
+      }
+      while (tbody.rows.length > objetivo) {
+        tbody.removeChild(tbody.lastElementChild);
+      }
+      reenumerarFilas();
+      ejecutarCalculos();
+    };
+
+    function evaluarRiesgoIR(ir) {
+      if (ir >= 1) {
+        return {
+          nivel: 'ALTO',
+          estatus: '🔴 RIESGO ALTO (IR ≥ 1.00)',
+          detalle: 'Supera o iguala el TLV ajustado. Requiere controles inmediatos y revisión higiénica.',
+          bg: '#fee2e2',
+          border: '#ef4444',
+          color: '#991b1b'
+        };
+      }
+      if (ir >= 0.5) {
+        return {
+          nivel: 'MEDIO',
+          estatus: '🟡 RIESGO MEDIO (0.50 ≤ IR < 1.00)',
+          detalle: 'Zona de acción preventiva. Monitoreo periódico y verificación de controles.',
+          bg: '#fef9c3',
+          border: '#eab308',
+          color: '#854d0e'
+        };
+      }
+      return {
+        nivel: 'BAJO',
+        estatus: '🟢 RIESGO BAJO (IR < 0.50)',
+        detalle: 'Por debajo del nivel de acción. Mantener vigilancia rutinaria.',
+        bg: '#dcfce7',
+        border: '#22c55e',
+        color: '#166534'
+      };
+    }
+
+    window.ejecutarCalculos = function () {
+      const metal = (document.getElementById('metal_nombre').value || '').trim();
+      const tlvBase = parseFloat(document.getElementById('tlv_base').value) || 0;
+      const h = parseFloat(document.getElementById('hrs_semana').value) || 0;
+      const lblAjuste = document.getElementById('label-ajuste');
+
+      let factor = 0;
+      if (h > 0) {
+        if (h <= 40) {
+          factor = 1.0;
+          lblAjuste.innerText = 'SIN AJUSTE (≤40h)';
+        } else {
+          factor = (40 / h) * ((168 - h) / 128);
+          lblAjuste.innerText = 'JORNADA ATÍPICA (>40h)';
+        }
+      } else {
+        lblAjuste.innerText = 'INGRESE HORAS';
+      }
+
+      const tlvAjustado = tlvBase * factor;
+      document.getElementById('out-factor-7300').innerText = factor.toFixed(3);
+      document.getElementById('res-tlvaj').innerText = tlvAjustado.toFixed(3);
+
+      let sumCT = 0;
+      let sumT = 0;
+      let hayDatos = false;
+
+      const filas = document.querySelectorAll('#filas-muestras-7300 tr');
+      filas.forEach((tr) => {
+        const p = parseFloat(tr.querySelector('.inp-p').value) || 0; // µg / mcg
+        const f = parseFloat(tr.querySelector('.inp-f').value) || 0; // L/min
+        const t = parseFloat(tr.querySelector('.inp-t').value) || 0; // min
+
+        if (f > 0 && t > 0) {
+          const vol = f * t; // L
+          const conc = p / vol; // µg/L ≡ mg/m³ (sin multiplicar por 1000)
+          tr.querySelector('.out-v').innerText = vol.toFixed(2);
+          tr.querySelector('.out-c').innerText = conc.toFixed(3);
+          sumCT += conc * t;
+          sumT += t;
+          hayDatos = true;
+        } else {
+          tr.querySelector('.out-v').innerText = '-';
+          tr.querySelector('.out-c').innerText = '-';
+        }
+      });
+
+      const cp = sumT > 0 ? sumCT / sumT : 0;
+      const ir = tlvAjustado > 0 ? cp / tlvAjustado : 0;
+
+      document.getElementById('res-cp-7300').innerText = cp.toFixed(3);
+      document.getElementById('res-ir-7300').innerText = ir.toFixed(2);
+
+      const panel = document.getElementById('panel-semaforo-7300');
+      const texto = document.getElementById('texto-estatus-7300');
+      const detalle = document.getElementById('detalle-riesgo-7300');
+      const nivelSpan = document.getElementById('res-nivel-7300');
+
+      const prefijoMetal = metal ? `[${metal.toUpperCase()}] ` : '';
+
+      if (tlvBase <= 0 || h <= 0) {
+        panel.style.backgroundColor = '#f8fafc';
+        panel.style.borderColor = '#e2e8f0';
+        texto.innerText = `${prefijoMetal}INGRESE TLV Y HORAS`;
+        texto.style.color = '#64748b';
+        nivelSpan.innerText = '-';
+        nivelSpan.style.color = '#64748b';
+        detalle.innerText = 'Criterios: Bajo (< 0.50) · Medio (0.50 – 0.99) · Alto (≥ 1.00) · 1 mcg/L = 1 mg/m³';
+      } else if (!hayDatos) {
+        panel.style.backgroundColor = '#e0f2fe';
+        panel.style.borderColor = '#38bdf8';
+        texto.innerText = `${prefijoMetal}ESPERANDO DATOS DE TABLA`;
+        texto.style.color = '#0369a1';
+        nivelSpan.innerText = '-';
+        nivelSpan.style.color = '#0369a1';
+        detalle.innerText = 'Complete al menos una muestra con Flujo y Tiempo mayores a 0.';
+      } else {
+        const evalRiesgo = evaluarRiesgoIR(ir);
+        panel.style.backgroundColor = evalRiesgo.bg;
+        panel.style.borderColor = evalRiesgo.border;
+        texto.innerText = `${prefijoMetal}${evalRiesgo.estatus}`;
+        texto.style.color = evalRiesgo.color;
+        nivelSpan.innerText = evalRiesgo.nivel;
+        nivelSpan.style.color = evalRiesgo.color;
+        detalle.innerText = `${evalRiesgo.detalle} (1 mcg/L = 1 mg/m³)`;
+      }
+    };
+
+    window.establecerCantidadMuestras7300(3);
+  })();
+</script>
