@@ -1,0 +1,350 @@
+<!-- CALCULADORA NIOSH 1501 - UNIAJC (VAPORES ORGÁNICOS · MUESTRAS DINÁMICAS + CONVERSIÓN A PPM) -->
+<div id="calc-niosh-1501"
+  style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 1020px; margin: 20px auto; border-radius: 15px; border: 1px solid #cbd5e1; background: #ffffff; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden;">
+  <div
+    style="background: #1a3a5a; color: white; padding: 20px; text-align: center; border-bottom: 4px solid #4CAF50;">
+    <h2 style="margin: 0; font-size: 18px; text-transform: uppercase;">🧴 Calculadora de Vapores Orgánicos NIOSH 1501</h2>
+    <p style="margin: 5px 0 0; font-size: 12px; opacity: 0.85;">Cálculo del Índice de Riesgo, Conversión a ppm y Ajuste de Jornada Laboral (Brief &amp; Scala)</p>
+  </div>
+
+  <div style="padding: 25px;">
+    <!-- Nota Obligatoria: Por Solvente, Equivalencia y Conversión a ppm -->
+    <div
+      style="background: #eff6ff; border-left: 5px solid #1d4ed8; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 13px; color: #1e3a8a; line-height: 1.55;">
+      <strong>📌 Nota importante:</strong> Los cálculos se realizan <strong>por solvente</strong> (registre o evalúe cada solvente de forma independiente).
+      Fórmula de concentración: <strong>Conc = Peso (µg / mcg) / Volumen (L)</strong> (sin multiplicar por 1000). Equivalencia: <strong>1 mcg/L = 1 mg/m³</strong>.
+      Conversión a ppm (25 °C, 1 atm): <strong>ppm = (mg/m³ × 24.45) / PM</strong>.
+    </div>
+
+    <!-- Identificación del Solvente + Parámetros de Ajuste y Conversión -->
+    <div
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 15px; margin-bottom: 20px; background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+      <div>
+        <label style="display: block; font-size: 11px; font-weight: 800; color: #475569; margin-bottom: 5px;">SOLVENTE / ANALITO</label>
+        <input id="solvente_1501" type="text" placeholder="Ej: Tolueno, Xileno"
+          oninput="ejecutarCalculos1501()"
+          style="width: 100%; box-sizing: border-box; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; font-weight: bold;">
+      </div>
+      <div>
+        <label style="display: block; font-size: 11px; font-weight: 800; color: #475569; margin-bottom: 5px;">PESO MOLECULAR (g/mol)</label>
+        <input id="pm_1501" type="text" placeholder="Ej: 92.14"
+          oninput="filtroPunto1501(this); ejecutarCalculos1501()"
+          style="width: 100%; box-sizing: border-box; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; font-weight: bold;">
+      </div>
+      <div>
+        <label style="display: block; font-size: 11px; font-weight: 800; color: #475569; margin-bottom: 5px;">TLV BASE (ppm)</label>
+        <input id="tlv_base_1501" type="text" placeholder="Ej: 20"
+          oninput="filtroPunto1501(this); ejecutarCalculos1501()"
+          style="width: 100%; box-sizing: border-box; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; font-weight: bold;">
+      </div>
+      <div>
+        <label style="display: block; font-size: 11px; font-weight: 800; color: #475569; margin-bottom: 5px;">HORAS/SEMANA</label>
+        <input id="hrs_semana_1501" type="text" placeholder="40"
+          oninput="filtroPunto1501(this); ejecutarCalculos1501()"
+          style="width: 100%; box-sizing: border-box; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; font-weight: bold;">
+      </div>
+      <div
+        style="text-align: center; background: #ecfdf5; border: 1px solid #10b981; border-radius: 8px; padding: 10px;">
+        <label style="display: block; font-size: 10px; font-weight: 800; color: #065f46;">TLV AJUSTADO (ppm)</label>
+        <div id="res-tlvaj-1501" style="font-size: 22px; font-weight: 900; color: #047857;">0.000</div>
+        <small id="label-ajuste-1501" style="font-size: 9px; color: #065f46; font-weight: bold;">ESPERANDO DATOS</small>
+      </div>
+    </div>
+
+    <!-- Controles de Muestras -->
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <button type="button" onclick="agregarMuestra1501()"
+          style="background: #1a3a5a; color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer;">
+          + Agregar muestra
+        </button>
+        <button type="button" onclick="quitarUltimaMuestra1501()"
+          style="background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer;">
+          − Quitar última
+        </button>
+        <label style="font-size: 12px; font-weight: 700; color: #475569; margin-left: 4px;">
+          Cantidad:
+          <input id="cant_muestras_1501" type="number" min="1" max="50" value="3"
+            onchange="establecerCantidadMuestras1501(this.value)"
+            style="width: 64px; padding: 7px; border: 1px solid #cbd5e1; border-radius: 6px; font-weight: 700; text-align: center;">
+        </label>
+      </div>
+      <div style="font-size: 12px; font-weight: 700; color: #334155;">
+        Muestras activas: <span id="total-muestras-1501">0</span>
+      </div>
+    </div>
+
+    <!-- Tabla de Muestras -->
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background: #f1f5f9; font-size: 11px; text-transform: uppercase;">
+            <th style="padding: 10px; border: 1px solid #e2e8f0;">#</th>
+            <th style="padding: 10px; border: 1px solid #e2e8f0;">Peso (µg / mcg)</th>
+            <th style="padding: 10px; border: 1px solid #e2e8f0;">Flujo (L/min)</th>
+            <th style="padding: 10px; border: 1px solid #e2e8f0;">Tiempo (min)</th>
+            <th style="padding: 10px; border: 1px solid #e2e8f0; background: #f8fafc;">Vol (L)</th>
+            <th style="padding: 10px; border: 1px solid #e2e8f0; background: #f0fdf4;">Conc (µg/L ≡ mg/m³)</th>
+            <th style="padding: 10px; border: 1px solid #e2e8f0;">Acción</th>
+          </tr>
+        </thead>
+        <tbody id="filas-muestras-1501"></tbody>
+      </table>
+    </div>
+
+    <!-- Resultados y Semáforo -->
+    <div id="panel-semaforo-1501"
+      style="margin-top: 25px; padding: 20px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; text-align: center;">
+      <h3 id="texto-estatus-1501" style="margin: 0 0 6px 0; font-size: 18px; font-weight: 900; color: #64748b;">VALORACIÓN</h3>
+      <p id="detalle-riesgo-1501" style="margin: 0 0 15px 0; font-size: 13px; color: #475569;">
+        Criterios: Bajo (&lt; 0.50) · Medio (0.50 – 0.99) · Alto (≥ 1.00) · IR = Cp (ppm) / TLV Ajustado (ppm)
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 15px;">
+        <div>
+          <small style="font-weight: bold; color: #64748b;">FACTOR Fa</small><br>
+          <span id="out-factor-1501" style="font-size: 18px; font-weight: 800;">0.000</span>
+        </div>
+        <div>
+          <small style="font-weight: bold; color: #64748b;">CONC. Cp (mg/m³)</small><br>
+          <span id="res-cp-mg-1501" style="font-size: 18px; font-weight: 800;">0.000</span>
+        </div>
+        <div>
+          <small style="font-weight: bold; color: #64748b;">CONC. Cp (ppm)</small><br>
+          <span id="res-cp-ppm-1501" style="font-size: 18px; font-weight: 900; color: #1d4ed8;">0.000</span>
+        </div>
+        <div>
+          <small style="font-weight: bold; color: #64748b;">ÍNDICE IR</small><br>
+          <span id="res-ir-1501" style="font-size: 22px; font-weight: 900;">0.00</span>
+        </div>
+        <div>
+          <small style="font-weight: bold; color: #64748b;">NIVEL DE RIESGO</small><br>
+          <span id="res-nivel-1501" style="font-size: 18px; font-weight: 900;">-</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const VOL_MOLAR_2445 = 24.45;
+    let uidMuestra1501 = 0;
+
+    window.filtroPunto1501 = function (input) {
+      input.value = input.value.replace(/,/g, '.');
+      input.value = input.value.replace(/[^0-9.]/g, '');
+      const partes = input.value.split('.');
+      if (partes.length > 2) {
+        input.value = partes[0] + '.' + partes.slice(1).join('');
+      }
+    };
+
+    function reenumerarFilas1501() {
+      const filas = document.querySelectorAll('#filas-muestras-1501 tr');
+      filas.forEach((tr, idx) => {
+        const celdaNum = tr.querySelector('.num-muestra');
+        if (celdaNum) celdaNum.textContent = idx + 1;
+      });
+      document.getElementById('total-muestras-1501').textContent = filas.length;
+      const inputCant = document.getElementById('cant_muestras_1501');
+      if (inputCant) inputCant.value = filas.length;
+    }
+
+    window.agregarMuestra1501 = function () {
+      uidMuestra1501 += 1;
+      const tbody = document.getElementById('filas-muestras-1501');
+      const tr = document.createElement('tr');
+      tr.dataset.uid = uidMuestra1501;
+      tr.innerHTML = `
+        <td class="num-muestra" style="padding: 6px; border: 1px solid #e2e8f0; text-align: center; font-weight: bold;"></td>
+        <td style="padding: 5px; border: 1px solid #e2e8f0;">
+          <input type="text" class="inp-p" oninput="filtroPunto1501(this); ejecutarCalculos1501()"
+            style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center;">
+        </td>
+        <td style="padding: 5px; border: 1px solid #e2e8f0;">
+          <input type="text" class="inp-f" oninput="filtroPunto1501(this); ejecutarCalculos1501()"
+            style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center;">
+        </td>
+        <td style="padding: 5px; border: 1px solid #e2e8f0;">
+          <input type="text" class="inp-t" oninput="filtroPunto1501(this); ejecutarCalculos1501()"
+            style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center;">
+        </td>
+        <td class="out-v" style="text-align: center; font-weight: bold; background: #f8fafc; border: 1px solid #e2e8f0;">-</td>
+        <td class="out-c" style="text-align: center; font-weight: 900; background: #f0fdf4; color: #166534; border: 1px solid #e2e8f0;">-</td>
+        <td style="text-align: center; border: 1px solid #e2e8f0;">
+          <button type="button" onclick="eliminarFila1501(this)" title="Eliminar muestra"
+            style="background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 6px; padding: 5px 9px; font-weight: 700; cursor: pointer;">
+            ✕
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      reenumerarFilas1501();
+      ejecutarCalculos1501();
+    };
+
+    window.eliminarFila1501 = function (btn) {
+      const tbody = document.getElementById('filas-muestras-1501');
+      if (tbody.rows.length <= 1) return;
+      btn.closest('tr').remove();
+      reenumerarFilas1501();
+      ejecutarCalculos1501();
+    };
+
+    window.quitarUltimaMuestra1501 = function () {
+      const tbody = document.getElementById('filas-muestras-1501');
+      if (tbody.rows.length <= 1) return;
+      tbody.removeChild(tbody.lastElementChild);
+      reenumerarFilas1501();
+      ejecutarCalculos1501();
+    };
+
+    window.establecerCantidadMuestras1501 = function (valor) {
+      let objetivo = parseInt(valor, 10);
+      if (isNaN(objetivo) || objetivo < 1) objetivo = 1;
+      if (objetivo > 50) objetivo = 50;
+
+      const tbody = document.getElementById('filas-muestras-1501');
+      while (tbody.rows.length < objetivo) {
+        window.agregarMuestra1501();
+      }
+      while (tbody.rows.length > objetivo) {
+        tbody.removeChild(tbody.lastElementChild);
+      }
+      reenumerarFilas1501();
+      ejecutarCalculos1501();
+    };
+
+    function evaluarRiesgoIR1501(ir) {
+      if (ir >= 1) {
+        return {
+          nivel: 'ALTO',
+          estatus: '🔴 RIESGO ALTO (IR ≥ 1.00)',
+          detalle: 'Supera o iguala el TLV ajustado en ppm. Requiere controles inmediatos y revisión higiénica.',
+          bg: '#fee2e2',
+          border: '#ef4444',
+          color: '#991b1b'
+        };
+      }
+      if (ir >= 0.5) {
+        return {
+          nivel: 'MEDIO',
+          estatus: '🟡 RIESGO MEDIO (0.50 ≤ IR < 1.00)',
+          detalle: 'Zona de acción preventiva. Monitoreo periódico y verificación de controles.',
+          bg: '#fef9c3',
+          border: '#eab308',
+          color: '#854d0e'
+        };
+      }
+      return {
+        nivel: 'BAJO',
+        estatus: '🟢 RIESGO BAJO (IR < 0.50)',
+        detalle: 'Por debajo del nivel de acción. Mantener vigilancia rutinaria.',
+        bg: '#dcfce7',
+        border: '#22c55e',
+        color: '#166534'
+      };
+    }
+
+    window.ejecutarCalculos1501 = function () {
+      const solvente = (document.getElementById('solvente_1501').value || '').trim();
+      const pm = parseFloat(document.getElementById('pm_1501').value) || 0;
+      const tlvBasePpm = parseFloat(document.getElementById('tlv_base_1501').value) || 0;
+      const h = parseFloat(document.getElementById('hrs_semana_1501').value) || 0;
+      const lblAjuste = document.getElementById('label-ajuste-1501');
+
+      let factor = 0;
+      if (h > 0) {
+        if (h <= 40) {
+          factor = 1.0;
+          lblAjuste.innerText = 'SIN AJUSTE (≤40h)';
+        } else {
+          factor = (40 / h) * ((168 - h) / 128);
+          lblAjuste.innerText = 'JORNADA ATÍPICA (>40h)';
+        }
+      } else {
+        lblAjuste.innerText = 'INGRESE HORAS';
+      }
+
+      const tlvAjustadoPpm = tlvBasePpm * factor;
+      document.getElementById('out-factor-1501').innerText = factor.toFixed(3);
+      document.getElementById('res-tlvaj-1501').innerText = tlvAjustadoPpm.toFixed(3);
+
+      let sumCT = 0;
+      let sumT = 0;
+      let hayDatos = false;
+
+      const filas = document.querySelectorAll('#filas-muestras-1501 tr');
+      filas.forEach((tr) => {
+        const p = parseFloat(tr.querySelector('.inp-p').value) || 0; // µg / mcg
+        const f = parseFloat(tr.querySelector('.inp-f').value) || 0; // L/min
+        const t = parseFloat(tr.querySelector('.inp-t').value) || 0; // min
+
+        if (f > 0 && t > 0) {
+          const vol = f * t; // L
+          const conc = p / vol; // µg/L ≡ mg/m³ (sin multiplicar por 1000)
+          tr.querySelector('.out-v').innerText = vol.toFixed(2);
+          tr.querySelector('.out-c').innerText = conc.toFixed(3);
+          sumCT += conc * t;
+          sumT += t;
+          hayDatos = true;
+        } else {
+          tr.querySelector('.out-v').innerText = '-';
+          tr.querySelector('.out-c').innerText = '-';
+        }
+      });
+
+      const cpMg = sumT > 0 ? sumCT / sumT : 0;
+      const cpPpm = (hayDatos && pm > 0) ? (cpMg * VOL_MOLAR_2445) / pm : 0;
+      const ir = tlvAjustadoPpm > 0 ? cpPpm / tlvAjustadoPpm : 0;
+
+      document.getElementById('res-cp-mg-1501').innerText = cpMg.toFixed(3);
+      document.getElementById('res-cp-ppm-1501').innerText = cpPpm.toFixed(3);
+      document.getElementById('res-ir-1501').innerText = ir.toFixed(2);
+
+      const panel = document.getElementById('panel-semaforo-1501');
+      const texto = document.getElementById('texto-estatus-1501');
+      const detalle = document.getElementById('detalle-riesgo-1501');
+      const nivelSpan = document.getElementById('res-nivel-1501');
+
+      const prefijo = solvente ? `[${solvente.toUpperCase()}] ` : '';
+
+      if (tlvBasePpm <= 0 || h <= 0) {
+        panel.style.backgroundColor = '#f8fafc';
+        panel.style.borderColor = '#e2e8f0';
+        texto.innerText = `${prefijo}INGRESE TLV Y HORAS`;
+        texto.style.color = '#64748b';
+        nivelSpan.innerText = '-';
+        nivelSpan.style.color = '#64748b';
+        detalle.innerText = 'Criterios: Bajo (< 0.50) · Medio (0.50 – 0.99) · Alto (≥ 1.00) · 1 mcg/L = 1 mg/m³';
+      } else if (!hayDatos) {
+        panel.style.backgroundColor = '#e0f2fe';
+        panel.style.borderColor = '#38bdf8';
+        texto.innerText = `${prefijo}ESPERANDO DATOS DE TABLA`;
+        texto.style.color = '#0369a1';
+        nivelSpan.innerText = '-';
+        nivelSpan.style.color = '#0369a1';
+        detalle.innerText = 'Complete al menos una muestra con Flujo y Tiempo mayores a 0.';
+      } else if (pm <= 0) {
+        panel.style.backgroundColor = '#fef3c7';
+        panel.style.borderColor = '#f59e0b';
+        texto.innerText = `${prefijo}INGRESE PESO MOLECULAR (PM)`;
+        texto.style.color = '#92400e';
+        nivelSpan.innerText = 'PM?';
+        nivelSpan.style.color = '#92400e';
+        detalle.innerText = 'Se necesita el PM (g/mol) para convertir Cp de mg/m³ a ppm y calcular el IR.';
+      } else {
+        const evalRiesgo = evaluarRiesgoIR1501(ir);
+        panel.style.backgroundColor = evalRiesgo.bg;
+        panel.style.borderColor = evalRiesgo.border;
+        texto.innerText = `${prefijo}${evalRiesgo.estatus}`;
+        texto.style.color = evalRiesgo.color;
+        nivelSpan.innerText = evalRiesgo.nivel;
+        nivelSpan.style.color = evalRiesgo.color;
+        detalle.innerText = `${evalRiesgo.detalle} (Cp = ${cpMg.toFixed(3)} mg/m³ → ${cpPpm.toFixed(3)} ppm)`;
+      }
+    };
+
+    window.establecerCantidadMuestras1501(3);
+  })();
+</script>
